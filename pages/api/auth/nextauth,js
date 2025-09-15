@@ -1,0 +1,36 @@
+import NextAuth from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+
+export default NextAuth({
+  providers: [
+    CredentialsProvider({
+      name: "Credentials",
+      credentials: {
+        username: { label: "Username", type: "text", placeholder: "admin" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials, req) {
+        // Replace these with your secure admin credentials
+        const adminUser = {
+          username: "admin",
+          password: "mansi123",
+        };
+
+        if (
+          credentials.username === adminUser.username &&
+          credentials.password === adminUser.password
+        ) {
+          return { name: "Admin" };
+        }
+        return null;
+      },
+    }),
+  ],
+  session: {
+    strategy: "jwt",
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: "/auth/signin",
+  },
+});

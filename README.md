@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Property Leads App
 
-## Getting Started
+A Next.js 13+ application for collecting property preferences, storing leads in PostgreSQL, managing submissions via a secure admin dashboard, and sending email notifications to both admin and users.
 
-First, run the development server:
+[image](image.png)
 
-```bash
+Features
+
+Responsive property submission form with validation
+
+Admin dashboard protected by NextAuth
+
+Email notifications using Nodemailer
+
+Tailwind CSS + Google Fonts (Geist Sans & Mono)
+
+Smooth animations and modal popup on submission
+
+Tech Stack
+
+Frontend: Next.js 13+, React, Tailwind CSS
+
+Backend: Next.js API routes, Prisma ORM
+
+Database: PostgreSQL
+
+Auth: NextAuth.js (Credentials)
+
+Email: Nodemailer
+
+Quick Start
+1. Clone the repo
+git clone https://github.com/yourusername/property-leads-app.git
+cd property-leads-app
+
+2. Install dependencies
+npm install
+
+3. Configure .env
+DATABASE_URL="postgresql://postgres:password@localhost:5432/buyer_leads?schema=public"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="a-long-random-string"
+
+EMAIL_SERVER=smtp.gmail.com
+EMAIL_PORT=465
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-email-app-password
+EMAIL_FROM="Property Leads <your-email@gmail.com>"
+
+
+Use a Gmail App Password for EMAIL_PASS.
+
+4. Run Prisma migrations
+npx prisma migrate dev --name init
+npx prisma generate
+
+5. Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit http://localhost:3000
+.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Admin Access
 
-## Learn More
+Go to /auth/signin
 
-To learn more about Next.js, take a look at the following resources:
+Default credentials (change in [...nextauth].ts):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Username: admin
+Password: mansi123
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+Access submissions at /admin.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Frontend + API: Vercel
+
+Database: PostgreSQL (local or cloud)
+
+Ensure .env variables are configured in the hosting environment.
+
+Future Improvements
+
+Enhanced email templates with HTML/CSS
+
+Search, filter, and pagination in admin dashboard
+
+Multi-user authentication
+
+Multi-language support
+

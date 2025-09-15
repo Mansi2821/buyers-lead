@@ -1,0 +1,108 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // or "sqlite" if you're using SQLite
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("user")
+  buyers    Buyer[]
+  history   BuyerHistory[] @relation("ChangedBy")
+}
+
+model Buyer {
+  id           String        @id @default(uuid())
+  fullName     String
+  email        String?
+  phone        String
+  city         City
+  propertyType PropertyType
+  bhk           String?
+  purpose      Purpose
+  budgetMin    Int?
+  budgetMax    Int?
+  timeline     Timeline
+  source       Source
+  status       Status        @default(New)
+  notes        String?
+  tags         String[]      @default([])
+  createdAt    DateTime      @default(now())
+  ownerId      String
+  owner        User          @relation(fields: [ownerId], references: [id])
+  updatedAt    DateTime      @updatedAt
+  history      BuyerHistory[]
+}
+
+model BuyerHistory {
+  id        String   @id @default(uuid())
+  buyerId   String
+  buyer     Buyer    @relation(fields: [buyerId], references: [id])
+  changedBy String
+  user      User     @relation("ChangedBy", fields: [changedBy], references: [id])
+  changedAt DateTime @default(now())
+  diff      Json
+}
+
+enum City {
+  Chandigarh
+  Mohali
+  Zirakpur
+  Panchkula
+  Other
+}
+
+enum PropertyType {
+  Apartment
+  Villa
+  Plot
+  Office
+  Retail
+}
+
+enum BHK {
+  ONE   @map("1")
+  TWO   @map("2")
+  THREE @map("3")
+  FOUR  @map("4")
+  STUDIO @map("Studio")
+}
+
+
+enum Purpose {
+  Buy
+  Rent
+}
+
+enum Timeline {
+  M0_3   @map("0-3m")
+  M3_6   @map("3-6m")
+  GT6m   @map(">6m")
+  Exploring
+}
+
+
+enum Source {
+  Website
+  Referral
+  Walk_in @map("Walk-in")
+  Call
+  Other
+}
+
+enum Status {
+  New
+  Qualified
+  Contacted
+  Visited
+  Negotiation
+  Converted
+  Dropped
+}
+
